@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>星屿来信 · 宠物新生星球</title>
+  <link rel="stylesheet" href="haven.css" />
+  <style>
+    body.universe #sky {
+      background: url(orbit.png) center/cover;
+    }
+    body[data-theme="1"]:not(.universe) #sky {
+      background:
+        radial-gradient(
+          ellipse at 68% 73%,
+          #a4e783b5,
+          #005a55b0 45%,
+          #091b31bf 80%
+        ),
+        url(orbit.png) center/cover;
+    }
+    body[data-theme="2"]:not(.universe) #sky {
+      background:
+        linear-gradient(
+          117deg,
+          transparent 25%,
+          #35e0df52 38%,
+          #32f4b71f 51%,
+          #886cff55 59%,
+          transparent 72%
+        ),
+        linear-gradient(#11196877, #6dccf073),
+        url(orbit.png) center/cover;
+    }
+    body[data-theme="3"]:not(.universe) #sky {
+      background:
+        radial-gradient(ellipse at 50% 110%, #64ffefc9, transparent 70%),
+        linear-gradient(140deg, #10206377, #127bcc80),
+        url(orbit.png) center/cover;
+    }
+    body[data-theme="4"]:not(.universe) #sky {
+      background:
+        radial-gradient(
+          ellipse at 69% 80%,
+          #ffe9b9bd,
+          #f2928888 46%,
+          #4f246967 83%
+        ),
+        url(orbit.png) center/cover;
+    }
+  </style>
+  <canvas id="sky"></canvas
+  ><canvas id="world"></canvas>
+  <div id="film"></div>
+  <div id="galaxy" hidden>
+    <svg
+      class="routes"
+      viewBox="0 0 1000 650"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <g transform="rotate(-10 500 330)">
+        <ellipse cx="500" cy="330" rx="425" ry="141" />
+        <ellipse cx="500" cy="330" rx="432" ry="148" stroke-dasharray="2 7" />
+      </g>
+      <g transform="rotate(13 500 338)">
+        <ellipse cx="500" cy="338" rx="495" ry="156" stroke-dasharray="3 6" />
+        <ellipse cx="500" cy="338" rx="509" ry="171" opacity=".34" />
+      </g>
+    </svg>
+    <section id="poem">
+      <h1><img src="title.png" alt="星屿来信" /></h1>
+      <div id="subtitle"></div>
+    </section>
+    <div id="nodes"></div>
+    <div id="mapFooter">
+      <span id="constellation"></span>
+      <div id="pages">
+        <button id="prev" aria-label="上一颗星球">←</button
+        ><span id="counter"></span
+        ><button id="more" aria-label="下一颗星球">→</button>
+      </div>
+      <button id="go"></button>
+    </div>
+  </div>
+  <div id="neighbors" hidden></div>
+  <div id="pins"></div>
+  <header>
+    <div class="nav-left">
+      <button id="logo" aria-label="回到星图">
+        <svg viewBox="0 0 46 46">
+          <circle cx="23" cy="23" r="15" fill="#d0b9fa" />
+          <path
+            d="M8 23Q3 24 2 30C1 43 51 15 43 14q-2-2-7 0"
+            fill="none"
+            stroke="#ffe3a7"
+            stroke-width="3"
+          />
+          <path d="m18 13 2 4 4 1-4 1-2 5-1-5-5-1 5-1Z" fill="white" />
+          <circle cx="36" cy="6" r="3" fill="#ffe29b" />
+        </svg>
+      </button>
+      <button id="travel">星球名册</button>
+    </div>
+    <nav>
+      <button id="music" aria-label="环境音乐" title="环境音乐"></button
+      ><button id="info" aria-label="漫游指南" title="漫游指南"></button
+      ><button id="add" aria-label="创建星球"></button>
+    </nav>
+  </header>
+  <main>
+    <section id="intro">
+      <div id="petline">
+        <span id="avatar"></span>
+        <div>
+          <strong id="petname"></strong><span id="identity"></span>
+          <div id="activity"></div>
+        </div>
+      </div>
+      <h1 id="introName"></h1>
+      <p id="introText"></p>
+      <button class="gold" id="walk">开始漫步</button>
+      <button id="visit">找伙伴</button>
+      <div id="tools">
+        <button id="edit">装扮星球</button><button id="share">探访码</button
+        ><button id="nextStar"></button>
+      </div>
+    </section>
+    <section id="story" hidden></section>
+  </main>
+  <div id="hud" hidden>
+    <button id="exit">全景</button>
+    <div id="here"><b id="where"></b><span id="walkingStatus"></span></div>
+    <div id="commands">
+      <button id="call"><kbd>F</kbd><span id="callLabel">叫它过来</span></button
+      ><button id="stroke">摸摸</button
+      ><button id="act"><kbd>E</kbd><span id="action"></span></button>
+    </div>
+  </div>
+  <div id="pad" hidden>
+    <button data-key="w">↑</button><button data-key="a">←</button
+    ><button data-key="s">↓</button><button data-key="d">→</button>
+  </div>
+  <footer>
+    <div id="hint">拖动旋转　·　滚轮缩放　·　点击探访</div>
+    <nav>
+      <button id="minus" title="缩小">－</button
+      ><button id="home" title="返回全景"></button
+      ><button id="plus" title="放大">＋</button>
+    </nav>
+  </footer>
+  <dialog id="panel">
+    <button id="close" aria-label="关闭">✕</button>
+    <article></article>
+  </dialog>
+  <div id="toast" hidden role="status"></div>
+  <script type="module" src="app.js"></script>
+</html>
